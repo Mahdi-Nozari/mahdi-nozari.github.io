@@ -74,7 +74,7 @@ try {
     });
   }
   const sleep = ms => new Promise(res => setTimeout(res, ms));
-  async function run(path, label, width = 1440, height = 900, deck = false) {
+  async function run(path, label, width = 1440, height = 900, deck = false, theme = 'light') {
     if (process.env.BROWSER_TEST_PORTFOLIO && (deck || path.includes('Robot3D'))) return;
     if (process.env.BROWSER_TEST_FILTER && !label.includes(process.env.BROWSER_TEST_FILTER)) return;
     console.log(`Checking ${label} ...`);
@@ -87,11 +87,21 @@ try {
       return value.result.value;
     };
     await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
+    let themeInitializer;
+    if (!deck && !path.includes('Robot3D')) {
+      themeInitializer = await send('Page.addScriptToEvaluateOnNewDocument', {
+        source: label.includes('storage-blocked')
+          ? "Storage.prototype.getItem = Storage.prototype.setItem = () => { throw new DOMException('Storage blocked', 'SecurityError'); };"
+          : theme === 'dark'
+          ? "try { localStorage.setItem('portfolio-theme', 'dark'); } catch (_) {}"
+          : "try { localStorage.removeItem('portfolio-theme'); } catch (_) {}"
+      });
+    }
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
     await send('Emulation.setTouchEmulationEnabled', { enabled: width < 600 });
     const start = events.length;
     await send('Page.navigate', { url: base + path });
-    await sleep(7000);
+    await sleep(deck || path.includes('Robot3D') ? 7000 : 1200);
     const initial = await evaluate(`({title:document.title, hash:location.hash,
       frontMatter:document.body.innerText.startsWith('---'),
       sections:document.querySelectorAll('.reveal .slides section').length,
@@ -103,6 +113,7 @@ try {
       theme:!!document.querySelector('#sidebar'),
       brokenImages:[...document.images].filter(i=>i.complete && !i.naturalWidth).map(i=>i.src),
       customLayout:!!document.querySelector('.site-header') && !!document.querySelector('.site-footer'),
+      colorTheme:document.documentElement.dataset.theme,
       videos:[...document.querySelectorAll('video')].map(v=>({src:v.currentSrc||v.src,error:v.error?.code,readyState:v.readyState})),
       canvases:[...document.querySelectorAll('canvas')].map(c=>({id:c.id,width:c.width,height:c.height}))})`);
     const checks = [];
@@ -113,8 +124,16 @@ try {
     check('Images load', !initial.brokenImages.length);
     if (!deck && !path.includes('Robot3D')) check('Custom portfolio layout renders', initial.customLayout && !initial.theme);
     if (!deck && !path.includes('Robot3D')) {
+      check('Selected color theme renders', initial.colorTheme === theme && await evaluate(`getComputedStyle(document.documentElement).colorScheme === ${JSON.stringify(theme)}`));
+      check('Theme toggle accessible', await evaluate("document.querySelector('.theme-toggle:not([hidden])')?.getAttribute('aria-label') === 'Switch to " + (theme === 'dark' ? 'light' : 'dark') + " theme'"));
       await evaluate("document.querySelectorAll('img[loading=lazy]').forEach(img=>img.loading='eager')");
-      await sleep(2500);
+      await evaluate(`Promise.race([
+        Promise.all([...document.images].map(img => img.complete ? Promise.resolve() : new Promise(resolve => {
+          img.addEventListener('load', resolve, {once:true});
+          img.addEventListener('error', resolve, {once:true});
+        }))),
+        new Promise(resolve => setTimeout(resolve, 5000))
+      ])`);
       check('All page images load', await evaluate('[...document.images].every(img=>img.complete && img.naturalWidth>0)'));
       if (path === '/') {
         check('Three featured research projects', await evaluate("document.querySelectorAll('.selected-research .research-card').length === 3"));
@@ -126,12 +145,71 @@ try {
         await writeFile(join(output, label + '-gallery.png'), Buffer.from(gallery.data, 'base64'));
         await evaluate('scrollTo(0,0)');
       }
-      if (width < 761) {
+      check('Contact is discoverable in main menu', await evaluate("!!document.querySelector('#primary-nav a[href$=\"/Contact-Info/\"]')"));
+      await evaluate('scrollTo(0,500)');
+      await sleep(500);
+      check('Header stays visible while scrolling', await evaluate("Math.abs(document.querySelector('.site-header').getBoundingClientRect().top) < 1 && getComputedStyle(document.querySelector('.site-header')).position === 'sticky'"));
+      await evaluate('scrollTo(0,0)');
+      await sleep(500);
+      if (path === '/' && width < 600) {
+        check('First featured image begins within mobile screen', await evaluate("document.querySelector('.selected-research .research-image').getBoundingClientRect().top < innerHeight - 10"));
+      }
+      if (width < 961) {
         check('Mobile menu initially collapsed', await evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded') === 'false' && getComputedStyle(document.querySelector('#primary-nav')).display === 'none'"));
         await evaluate("document.querySelector('.menu-toggle').click()");
         check('Mobile menu opens', await evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded') === 'true' && getComputedStyle(document.querySelector('#primary-nav')).display !== 'none'"));
         await send('Input.dispatchKeyEvent', {type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
         check('Escape closes menu', await evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded') === 'false'"));
+      }
+      if (path.startsWith('/posts/')) {
+        check('Project opens with an existing image', await evaluate("!!document.querySelector('.project-cover img[data-full-src]')?.naturalWidth"));
+        const sections = await evaluate("document.querySelectorAll('.project-body h2').length");
+        if (sections >= 3) {
+          check('Long project has matching section links', await evaluate("!document.querySelector('.project-index').hidden && document.querySelectorAll('.project-index a').length === document.querySelectorAll('.project-body h2').length"));
+          await evaluate("document.querySelector('.project-index a').click()");
+          await sleep(800);
+          check('Section target clears sticky header', await evaluate("(() => { const target=document.querySelector(location.hash); return target && target.getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom - 1; })()"));
+          await evaluate("history.replaceState(null,'',location.pathname); scrollTo(0,0)");
+          await sleep(500);
+        }
+      }
+      const zoomCount = await evaluate("new Set([...document.querySelectorAll('.image-zoom')].map(link=>link.href)).size");
+      if (zoomCount) {
+        await evaluate("document.querySelector('.image-zoom').focus()");
+        await send('Input.dispatchKeyEvent', {type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+        await send('Input.dispatchKeyEvent', {type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+        await sleep(1200);
+        check('Keyboard opens original-resolution figure', await evaluate("document.querySelector('.image-viewer').open && document.querySelector('.viewer-stage img')?.naturalWidth > 0 && document.querySelector('.viewer-stage img').src === document.querySelector('.image-zoom').href && !document.querySelector('.viewer-stage img').src.includes('/previews/')"));
+        check('Modal locks background scroll and focuses close', await evaluate("document.body.classList.contains('image-viewer-open') && document.activeElement === document.querySelector('.viewer-close')"));
+        if (label.includes('masters-project')) {
+          const figureShot = await send('Page.captureScreenshot', { format: 'png' });
+          await writeFile(join(output, label + '-viewer.png'), Buffer.from(figureShot.data, 'base64'));
+        }
+        for (let i=0; i<5; i++) {
+          await send('Input.dispatchKeyEvent', {type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+          await send('Input.dispatchKeyEvent', {type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+        }
+        check('Keyboard focus stays inside image viewer', await evaluate("!!document.activeElement.closest('.image-viewer')"));
+        if (zoomCount > 1) {
+          await send('Input.dispatchKeyEvent', {type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+          await sleep(500);
+          check('Arrow key selects next distinct figure', await evaluate("document.querySelector('.viewer-stage img').src === [...new Set([...document.querySelectorAll('.image-zoom')].map(link=>link.href))][1]"));
+          await evaluate("document.querySelector('.viewer-previous').click()");
+          check('Previous button selects first figure', await evaluate("document.querySelector('.viewer-stage img').src === document.querySelector('.image-zoom').href"));
+        }
+        await send('Input.dispatchKeyEvent', {type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+        await sleep(200);
+        check('Escape closes viewer and restores focus', await evaluate("!document.querySelector('.image-viewer').open && !document.body.classList.contains('image-viewer-open') && document.activeElement === document.querySelector('.image-zoom')"));
+        await evaluate("document.querySelector('.image-zoom').click(); document.querySelector('.viewer-close').click()");
+        await sleep(100);
+        check('Close button dismisses viewer', await evaluate("!document.querySelector('.image-viewer').open"));
+        await evaluate("document.querySelector('.image-zoom').click()");
+        await send('Input.dispatchMouseEvent', {type:'mousePressed',x:2,y:2,button:'left',clickCount:1});
+        await send('Input.dispatchMouseEvent', {type:'mouseReleased',x:2,y:2,button:'left',clickCount:1});
+        await sleep(200);
+        check('Backdrop dismisses viewer', await evaluate("!document.querySelector('.image-viewer').open"));
+        await evaluate('scrollTo(0,0)');
+        await sleep(500);
       }
       if (path === '/My-Projects/') {
         const total = await evaluate("document.querySelectorAll('.project-collection .research-card').length");
@@ -142,6 +220,32 @@ try {
         }
         await evaluate("document.querySelector('[data-filter=All]').click()");
         check('All filter restores projects', await evaluate("document.querySelectorAll('.project-collection .research-card:not([hidden])').length") === total);
+      }
+      if (path === '/' && label.includes('home-desktop')) {
+        const opposite = theme === 'dark' ? 'light' : 'dark';
+        await evaluate("document.querySelector('.theme-toggle').focus()");
+        await send('Input.dispatchKeyEvent', {type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32});
+        await send('Input.dispatchKeyEvent', {type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
+        check('Keyboard switches theme', await evaluate(`document.documentElement.dataset.theme === ${JSON.stringify(opposite)}`));
+        check('Theme preference saved', await evaluate(`localStorage.getItem('portfolio-theme') === ${JSON.stringify(opposite)}`));
+        await send('Page.removeScriptToEvaluateOnNewDocument', {identifier:themeInitializer.identifier});
+        await send('Page.reload');
+        await sleep(1200);
+        check('Theme survives reload', await evaluate(`document.documentElement.dataset.theme === ${JSON.stringify(opposite)}`));
+        await send('Page.navigate', {url:base + '/Publications/'});
+        await sleep(1200);
+        check('Theme survives navigation', await evaluate(`document.documentElement.dataset.theme === ${JSON.stringify(opposite)}`));
+        await send('Page.navigate', {url:base + '/'});
+        await sleep(1500);
+        await evaluate("document.querySelector('.theme-toggle').click(); document.querySelectorAll('img[loading=lazy]').forEach(img=>img.loading='eager')");
+        await sleep(500);
+        check('Theme switches back', await evaluate(`document.documentElement.dataset.theme === ${JSON.stringify(theme)}`));
+      }
+      if (label.includes('storage-blocked')) {
+        await evaluate("document.querySelector('.theme-toggle').click()");
+        check('Dark theme works with storage blocked', await evaluate("document.documentElement.dataset.theme === 'dark' && getComputedStyle(document.documentElement).colorScheme === 'dark'"));
+        await evaluate("document.querySelector('.theme-toggle').click()");
+        check('Light theme works with storage blocked', await evaluate("document.documentElement.dataset.theme === 'light'"));
       }
     }
     if (deck) {
@@ -258,6 +362,22 @@ try {
   }
   await run('/about/', 'about-desktop');
   await run('/about/', 'about-mobile', 390, 844);
+  if (process.env.BROWSER_TEST_THEMES) {
+    for (const [path,label,width,height] of [
+      ['/','dark-home-desktop',1440,900],
+      ['/','dark-home-mobile',390,844],
+      ['/','dark-home-small-phone',320,740],
+      ['/','dark-home-tablet',768,1024],
+      ['/My-Projects/','dark-projects-desktop',1440,900],
+      ['/My-Projects/','dark-projects-mobile',390,844],
+      ['/posts/MSc/','dark-masters-project',390,844],
+      ['/Publications/','dark-publications-mobile',390,844],
+      ['/Biography/','dark-experience-mobile',390,844],
+      ['/about/','dark-about-mobile',390,844],
+      ['/Contact-Info/','dark-contact-mobile',390,844]
+    ]) await run(path,label,width,height,false,'dark');
+    await run('/','home-storage-blocked-mobile',390,844);
+  }
   const report = process.env.BROWSER_TEST_FILTER
     ? `results-${process.env.BROWSER_TEST_FILTER.replace(/[^\w-]/g, '')}.json` : 'results.json';
   await writeFile(join(output, report), JSON.stringify(results, null, 2));

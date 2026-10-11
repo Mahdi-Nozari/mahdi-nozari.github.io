@@ -9,6 +9,17 @@ nav: research
     <h1>{{ page.title }}</h1>
     {% if page.description and page.description != '' %}<p class="page-intro">{{ page.description }}</p>{% endif %}
   </header>
+  <figure class="project-cover{% if page.preview_fit == 'contain' %} project-cover-diagram{% endif %}">
+    <img src="{{ page.preview | default: page.image | relative_url }}" alt="{{ page.title | escape }}" width="1200" height="800" loading="eager" fetchpriority="high">
+    <figcaption><span>{{ page.area | default: 'Mechanical engineering' }}</span><span class="cover-zoom-hint" hidden>Click to enlarge <span aria-hidden="true">↗</span></span></figcaption>
+  </figure>
+  {% assign resources = site.data.project_resources[page.slug] %}
+  {% if resources %}
+  <nav class="project-resources" aria-label="Explore the project">
+    {% for resource in resources %}<a href="{% if resource.url contains '://' or resource.url contains '#' %}{{ resource.url }}{% else %}{{ resource.url | relative_url }}{% endif %}">{{ resource.title }} <span aria-hidden="true">↗</span></a>{% endfor %}
+  </nav>
+  {% endif %}
+  <nav class="project-index" aria-label="On this page" hidden><span>On this page</span><ul></ul></nav>
   <div class="prose project-body">{{ content }}</div>
   <nav class="project-pagination" aria-label="More projects">
     {% assign projects = site.posts | where: 'type', 'Projects' | sort: 'order' %}

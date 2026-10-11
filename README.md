@@ -1,6 +1,10 @@
 # Mahdi Nozari's portfolio
 
-A custom light portfolio at https://mahdi-nozari.github.io/, built with Jekyll, HTML, CSS, and a small JavaScript file. The main site follows the Research Atlas concept. Its images are Mahdi's existing photographs, CAD renders, and diagrams; generated mockups are design references only and are excluded from publishing.
+A custom portfolio at https://mahdi-nozari.github.io/, built with Jekyll, HTML, CSS, and a small JavaScript file. The main site follows the Research Atlas concept, with light and dark neon themes. Its images are Mahdi's existing photographs, CAD renders, and diagrams; generated mockups are design references only and are excluded from publishing.
+
+Use the moon/sun button in the header to switch themes. Light is the default; the chosen theme is saved across pages and reloads. If browser storage is unavailable, switching still works for the current page. The dark theme uses cyan/violet accents while retaining original photo colors. Its CAD paper background is blended with a browser SVG filter; no image files are modified.
+
+The slim header stays visible while scrolling and includes Contact. Project pages start with an existing image and available research resources. Longer projects have section links. Click a project or About gallery figure to open its original-resolution image; use the arrow keys or buttons to browse, and Escape or Close to dismiss it. The viewer restores keyboard focus to the figure and respects the selected theme.
 
 ## Preview locally on Windows
 
@@ -26,10 +30,11 @@ For browser checks with Node.js 22+ and Edge:
 ```powershell
 $env:BROWSER_TEST_PORTFOLIO = "1"
 $env:BROWSER_TEST_ALL_PROJECTS = "1"
+$env:BROWSER_TEST_THEMES = "1"
 node tools/check-browser.mjs _site
 ```
 
-This checks desktop, tablet and phone layouts, the mobile menu, every project page, filters, images, horizontal overflow, JavaScript errors and network failures. Results and screenshots are saved in `.test-results/browser/`. Set `BROWSER_PATH` for a different Chrome/Edge executable.
+This checks desktop, tablet and phone layouts in both themes, keyboard theme switching, saved preferences, unavailable browser storage, sticky navigation, mobile homepage pacing, section links, original-resolution image viewing and keyboard focus, the mobile menu, every project page, filters, images, horizontal overflow, JavaScript errors and network failures. Results and screenshots are saved in `.test-results/browser/`. Set `BROWSER_PATH` for a different Chrome/Edge executable.
 
 To include the standalone slides and 3D viewer in the original browser regression suite, remove `BROWSER_TEST_PORTFOLIO`. Those files were not redesigned.
 
@@ -40,18 +45,19 @@ On Linux/macOS use `bash tools/test.sh` and `bash tools/run.sh -p` after install
 - `index.html`: short introduction and featured research.
 - `_data/featured.yml`: the three homepage project links.
 - `_data/navigation.yml`: main navigation.
+- `_data/project_resources.yml`: paper, report, presentation and demo links shown below project covers.
 - `_posts/`: all project content, including three retained unpublished drafts.
 - `_tabs/`: research listing, publications, experience, teams, contact and Sunshine.
 - `about.html`: the original homepage introduction and six-image gallery.
 - `_layouts/` and `_includes/`: shared HTML.
-- `assets/css/site.css`: light theme and responsive layout.
-- `assets/js/site.js`: mobile navigation, project filters and retirement of the old portfolio cache.
+- `assets/css/site.css`: light/dark palettes, neon accents and responsive layout.
+- `assets/js/site.js`: saved theme choice, mobile navigation, project filters, section index, image viewer and retirement of the old portfolio cache.
 
 Existing URLs such as `/My-Projects/`, `/Biography/`, and `/posts/MSc/` remain valid. All ten published projects, five publications, CV links, reports, teaching, awards, skills, collaborations and the personal Sunshine page are retained.
 
-Project front matter supports `area` for filtering and `preview` for a thumbnail. The `published: false` drafts stay in the repository until their content is ready.
+Project front matter supports `area` for filtering and `preview` for a thumbnail and project cover. Use `preview_fit: contain` for diagrams; photographs fill card frames. Three or more level-two headings (`##`) produce an automatic section index. The `published: false` drafts stay in the repository until their content is ready.
 
-Original portfolio images are in `assets/images/`; smaller WebP versions are in `assets/images/previews/`. The portfolio layout uses these smaller copies without modifying the originals. Keep the filename case exact. New image previews can be exported with an image editor; Pillow was used for the initial conversions. No image generation is part of the site build.
+Original portfolio images are in `assets/images/`; smaller WebP versions are in `assets/images/previews/`. The portfolio layout uses these smaller copies without modifying the originals. The media filter adds `data-full-src` pointing to the matching original, which the viewer loads only when opened. Keep the filename case exact. New image previews can be exported with an image editor; Pillow was used for the initial conversions. No image generation is part of the site build.
 
 The legacy favicon at `assets/img/favicons/favicon.ico` is retained because the standalone exports reference it. `sw.min.js` retires the previous Chirpy service worker and clears only its `chirpy-*` caches.
 

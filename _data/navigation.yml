@@ -10,4 +10,7 @@
 - title: About
   key: about
   url: /about/
+- title: Contact
+  key: contact
+  url: /Contact-Info/
 

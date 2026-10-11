@@ -1,4 +1,35 @@
-# Light portfolio redesign validation
+# Portfolio validation
+
+## Visual and navigation polish — 2026-10-11
+
+Implemented the six requested usability refinements and stronger light-theme sketches:
+
+- A shorter mobile hero exposes the beginning of selected research on 390px and 320px phones.
+- Project pages open with an existing image and compact links to available papers, presentations, demonstrations, reports or related work.
+- Project figures and the About gallery open in a native image dialog at original resolution. Arrow keys and buttons browse distinct images; Escape, Close and backdrop clicks dismiss the dialog and return focus to the opening figure. Background scrolling is locked while it is open, and loading/error states are provided.
+- A slim sticky header keeps navigation accessible, includes Contact, and collapses to a menu on narrower screens. Section links on longer projects account for its height.
+- Photograph thumbnails fill their frames; diagrams have consistent white backgrounds and padding that preserve annotations.
+- The light theme uses darker technical lines and an SVG filter that strengthens the fine finger drawing while retaining its white background. Original image files are unchanged.
+
+Production build, HTML-Proofer (41 HTML files), portfolio inventory and all 129 presentation resource checks pass. The full browser run covers 36 page/viewport scenarios and 808 checks with no failures: both themes, all ten projects on phones, section links, original-resolution viewing, keyboard focus, close controls, saved themes, blocked storage, mobile menus, filters, image loading and overflow. The enlarged-image dialog and final homepage layouts were also visually inspected.
+
+A separate `/preview` build verifies navigation, resource links and original-image targets on all 18 portfolio pages. JavaScript syntax and `git diff --check` pass.
+
+Compared 962 protected tracked files, including RollyPoly, Robot3D, MSc_pres and the existing image assets, against their pre-change hashes: all unchanged. All 13 project documents retain their original text, with section headings added to six published projects and the three MSc presentation/viewer links relocated to the resource toolbar. All ten published projects, three drafts, five publications and six About gallery entries remain.
+
+Changes are local; no commit, push or deployment was made. Screenshots and reports are in `.test-results/browser/`, including `masters-project-viewer.png` and `dark-masters-project-viewer.png`.
+
+## Dark theme update — 2026-10-10
+
+Added a cyan/violet dark theme and an accessible moon/sun button in the portfolio header. Light remains the default. A saved choice is applied before the stylesheet paints and persists across page navigation and reloads. Switching also works for the current page when browser storage is unavailable. The original photo files and colors are retained; the hero uses browser-only SVG/CSS filters to blend paper backgrounds and add restrained lighting.
+
+Production build, HTML-Proofer (41 HTML files), portfolio inventory, and presentation resource checks pass. The full light/dark browser run passes 25 page/viewport scenarios and 409 checks, including keyboard toggling, saved preference, light/dark layouts, mobile menus, project filters and content pages. A final homepage run passes 9 scenarios and 162 checks after the drawing filter adjustment, including the storage-blocked fallback.
+
+No project/content documents, original image files, RollyPoly, Robot3D, MSc_pres or shared presentation styles/scripts were modified by this theme update. All 368 tracked protected files retain their original hashes.
+
+Browser screenshots and reports are in `.test-results/browser/`, including `dark-home-desktop.png` and `dark-home-mobile.png`.
+
+## Original light redesign
 
 Validated on 2026-10-07.
 

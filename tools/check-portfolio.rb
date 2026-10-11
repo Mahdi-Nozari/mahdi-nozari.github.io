@@ -29,6 +29,11 @@ Dir[File.join(root, '_posts/*.md')].each do |file|
     assert.call(page.at_css('.project-body'), "Project content missing: #{slug}")
     assert.call(page.at_css('h1')&.text == metadata['title'], "Project title changed: #{slug}")
     assert.call(page.at_css('.project-body')&.text&.strip&.length.to_i > 50, "Empty project: #{slug}")
+    assert.call(page.at_css('.project-cover img[data-full-src]'), "Project cover or full-resolution target missing: #{slug}")
+    resources = YAML.safe_load(File.read(File.join(root, '_data/project_resources.yml')))[slug]
+    if resources
+      assert.call(page.css('.project-resources a').map(&:text).map { |text| text.delete('↗').strip } == resources.map { |item| item['title'] }, "Project resources missing: #{slug}")
+    end
   end
 end
 
@@ -57,6 +62,10 @@ Dir[File.join(output, '{index.html,about/index.html,Biography/index.html,Publica
     assert.call(!image['src'].to_s.include?('design-concepts'), "Generated image used: #{file}")
     assert.call(!image['src'].to_s.include?('morphitcdn'), "External portfolio image used: #{file}")
     assert.call(!image['alt'].nil?, "Image alt missing: #{file}")
+    if image['src'].to_s.include?('/assets/images/')
+      original = image['data-full-src'].to_s.split('/assets/images/').last
+      assert.call(!original.to_s.empty? && !original.start_with?('previews/') && File.file?(File.join(root, 'assets/images', original)), "Original image target missing: #{file}: #{image['src']}")
+    end
   end
 end
 

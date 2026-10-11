@@ -1,0 +1,24 @@
+BSc:
+  - title: Read paper
+    url: https://doi.org/10.1109/icrom60803.2023.10412369
+  - title: Watch demonstration
+    url: '#demonstration'
+MSc:
+  - title: MSc thesis presentation
+    url: /MSc_pres/
+  - title: RollyPoly project slides
+    url: /RollyPoly/
+  - title: Interactive 3D robot
+    url: /RollyPoly/Robot3D/
+TCPFinger:
+  - title: Read paper
+    url: https://doi.org/10.1109/ICRoM64545.2024.10903572
+MagLev:
+  - title: Detailed report
+    url: https://drive.google.com/file/d/1xQh5nJXoT4ctpPv6nh52N7ffKvW3K0E3/view?usp=sharing
+IMC:
+  - title: Detailed report
+    url: https://drive.google.com/file/d/1KZFqVgWv6PxjVdJ8ufg6bzCU8wsFdQ3Y/view?usp=sharing
+FDM3DPrinters:
+  - title: Large-scale delta printer
+    url: /posts/Delta3DPrinter/

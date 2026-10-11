@@ -5,7 +5,20 @@
 module PortfolioMedia
   def portfolio_media(html)
     site = @context.registers[:site]
-    html = html.gsub(/src="\/assets\/images\/([^"\/]+)"/) do
+    # Keep an original-resolution target even when rendering a small WebP.
+    originals = site.static_files.each_with_object({}) do |file, paths|
+      next unless file.relative_path.match?(%r{\A/assets/images/[^/]+\z})
+      paths[File.basename(file.relative_path, '.*')] = file.relative_path
+    end
+    html = html.gsub(/<img\b[^>]*>/) do |tag|
+      source = tag[/\bsrc="([^"]+)"/, 1].to_s.delete_prefix(site.baseurl.to_s)
+      if source.start_with?('/assets/images/') && !tag.include?('data-full-src=')
+        original = originals[File.basename(source, '.*')]
+        tag = tag.sub('<img', %(<img data-full-src="#{site.baseurl}#{original}")) if original
+      end
+      tag
+    end
+    html = html.gsub(/(?<![\w-])src="\/assets\/images\/([^"\/]+)"/) do
       filename = Regexp.last_match(1)
       preview = File.basename(filename, '.*') + '.webp'
       if File.file?(File.join(site.source, 'assets/images/previews', preview))
@@ -20,7 +33,7 @@ module PortfolioMedia
     end
     prefix = site.baseurl.to_s
     unless prefix.empty?
-      html = html.gsub(/((?:src|href)=")\/(assets\/images|posts)\//, '\\1' + prefix + '/\\2/')
+      html = html.gsub(/(?<![\w-])((?:src|href)=")\/(assets\/images|posts)\//, '\\1' + prefix + '/\\2/')
     end
     html
   end
