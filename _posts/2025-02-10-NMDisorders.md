@@ -7,7 +7,7 @@ order: 7
 # tags: [Projects]
 image: /assets/images/GraspSpherePower.JPG
 description: "Using static optimization models to predict muscle force distribution in human hand disorders"
-area: Biomedical systems
+area: Biomedical engineering
 preview: /assets/images/previews/GraspSpherePower.webp
 preview_fit: contain
 ---

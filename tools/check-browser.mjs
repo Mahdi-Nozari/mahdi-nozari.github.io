@@ -163,15 +163,7 @@ try {
       }
       if (path.startsWith('/posts/')) {
         check('Project opens with an existing image', await evaluate("!!document.querySelector('.project-cover img[data-full-src]')?.naturalWidth"));
-        const sections = await evaluate("document.querySelectorAll('.project-body h2').length");
-        if (sections >= 3) {
-          check('Long project has matching section links', await evaluate("!document.querySelector('.project-index').hidden && document.querySelectorAll('.project-index a').length === document.querySelectorAll('.project-body h2').length"));
-          await evaluate("document.querySelector('.project-index a').click()");
-          await sleep(800);
-          check('Section target clears sticky header', await evaluate("(() => { const target=document.querySelector(location.hash); return target && target.getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom - 1; })()"));
-          await evaluate("history.replaceState(null,'',location.pathname); scrollTo(0,0)");
-          await sleep(500);
-        }
+        check('Short project has no contents list', await evaluate("!document.querySelector('.project-index')"));
       }
       const zoomCount = await evaluate("new Set([...document.querySelectorAll('.image-zoom')].map(link=>link.href)).size");
       if (zoomCount) {
@@ -181,6 +173,11 @@ try {
         await sleep(1200);
         check('Keyboard opens original-resolution figure', await evaluate("document.querySelector('.image-viewer').open && document.querySelector('.viewer-stage img')?.naturalWidth > 0 && document.querySelector('.viewer-stage img').src === document.querySelector('.image-zoom').href && !document.querySelector('.viewer-stage img').src.includes('/previews/')"));
         check('Modal locks background scroll and focuses close', await evaluate("document.body.classList.contains('image-viewer-open') && document.activeElement === document.querySelector('.viewer-close')"));
+        check('Viewer has zoom controls without original-file link', await evaluate("!document.querySelector('.viewer-original') && !!document.querySelector('.viewer-zoom-in')"));
+        await evaluate("document.querySelector('.viewer-zoom-in').click()");
+        check('Zoom in enlarges image', await evaluate("document.querySelector('.viewer-zoom-level').value === '150%' && document.querySelector('.viewer-stage').classList.contains('is-zoomed')"));
+        await evaluate("document.querySelector('.viewer-fit').click()");
+        check('Fit resets image zoom', await evaluate("document.querySelector('.viewer-zoom-level').value === '100%' && !document.querySelector('.viewer-stage').classList.contains('is-zoomed')"));
         if (label.includes('masters-project')) {
           const figureShot = await send('Page.captureScreenshot', { format: 'png' });
           await writeFile(join(output, label + '-viewer.png'), Buffer.from(figureShot.data, 'base64'));
@@ -214,7 +211,7 @@ try {
       if (path === '/My-Projects/') {
         const total = await evaluate("document.querySelectorAll('.project-collection .research-card').length");
         check('Published project count matches listing', total > 0 && total === await evaluate("parseInt(document.querySelector('.project-count').textContent, 10)"));
-        for (const field of ['Soft robotics', 'Biomedical systems', 'Control', 'Fabrication']) {
+        for (const field of ['Soft robotics', 'Robotics & control systems', 'Biomedical engineering', 'Fabrication & instrumentation']) {
           await evaluate(`[...document.querySelectorAll('.filter-button')].find(button=>button.dataset.filter===${JSON.stringify(field)}).click()`);
           check('Filter ' + field, await evaluate(`[...document.querySelectorAll('.project-collection .research-card:not([hidden])')].every(card=>card.dataset.area===${JSON.stringify(field)}) && document.querySelectorAll('.project-collection .research-card:not([hidden])').length > 0`));
         }
@@ -243,9 +240,9 @@ try {
       }
       if (label.includes('storage-blocked')) {
         await evaluate("document.querySelector('.theme-toggle').click()");
-        check('Dark theme works with storage blocked', await evaluate("document.documentElement.dataset.theme === 'dark' && getComputedStyle(document.documentElement).colorScheme === 'dark'"));
-        await evaluate("document.querySelector('.theme-toggle').click()");
         check('Light theme works with storage blocked', await evaluate("document.documentElement.dataset.theme === 'light'"));
+        await evaluate("document.querySelector('.theme-toggle').click()");
+        check('Dark theme works with storage blocked', await evaluate("document.documentElement.dataset.theme === 'dark' && getComputedStyle(document.documentElement).colorScheme === 'dark'"));
       }
     }
     if (deck) {
@@ -357,7 +354,7 @@ try {
     await run(`/${deck}/#/2`, deck + '-mobile', 390, 844, true);
   }
   await run('/RollyPoly/Robot3D/', 'robot-viewer');
-  for (const path of ['Biography', 'Publications', 'Contact-Info', 'Teams', 'Sunshine']) {
+  for (const path of ['Biography', 'Publications', 'Contact-Info', 'Teams']) {
     await run(`/${path}/`, `tabs-${path}-mobile`, 390, 844);
   }
   await run('/about/', 'about-desktop');
@@ -376,7 +373,7 @@ try {
       ['/about/','dark-about-mobile',390,844],
       ['/Contact-Info/','dark-contact-mobile',390,844]
     ]) await run(path,label,width,height,false,'dark');
-    await run('/','home-storage-blocked-mobile',390,844);
+    await run('/','home-storage-blocked-mobile',390,844,false,'dark');
   }
   const report = process.env.BROWSER_TEST_FILTER
     ? `results-${process.env.BROWSER_TEST_FILTER.replace(/[^\w-]/g, '')}.json` : 'results.json';

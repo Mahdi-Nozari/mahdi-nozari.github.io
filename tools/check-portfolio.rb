@@ -43,7 +43,7 @@ assert.call(links == projects.sort, 'Project listing does not contain every publ
 home = read_page.call('')
 assert.call(home.css('.selected-research .research-card').length == 3, 'Homepage must have three featured projects')
 assert.call(home.at_css('.hero-intro')&.text&.split&.length.to_i < 25, 'Homepage introduction is too long')
-%w[Biography Publications Contact-Info Teams Sunshine about].each do |path|
+%w[Biography Publications Contact-Info Teams about].each do |path|
   page = read_page.call(path)
   assert.call(page.at_css('.site-header') && page.at_css('.site-footer'), "Layout missing: #{path}")
 end
@@ -51,10 +51,10 @@ about = read_page.call('about')
 gallery_count = File.read(File.join(root, 'about.html')).scan('<figure>').length
 assert.call(gallery_count >= 6 && about.css('.portfolio-gallery figure').length == gallery_count, 'Gallery images are missing')
 assert.call(about.text.include?('I like to explore and create...'), 'Original introduction is missing')
-publication_count = File.read(File.join(root, '_tabs/Publications.md')).lines.count { |line| line.start_with?('- ') }
+publication_count = YAML.safe_load(File.read(File.join(root, '_data/publications.yml'))).length
 assert.call(publication_count >= 5 && read_page.call('Publications').css('.page-content li').length == publication_count, 'Publications are missing')
 
-Dir[File.join(output, '{index.html,about/index.html,Biography/index.html,Publications/index.html,Contact-Info/index.html,Teams/index.html,Sunshine/index.html,My-Projects/index.html,posts/*/index.html}')].each do |file|
+Dir[File.join(output, '{index.html,about/index.html,Biography/index.html,Publications/index.html,Contact-Info/index.html,Teams/index.html,My-Projects/index.html,posts/*/index.html}')].each do |file|
   page = Nokogiri::HTML(File.read(file))
   assert.call(page.css('h1').length == 1, "Expected one main heading: #{file}")
   assert.call(!page.at_css('#sidebar'), "Old theme still present: #{file}")

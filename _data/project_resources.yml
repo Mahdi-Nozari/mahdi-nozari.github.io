@@ -4,8 +4,6 @@ BSc:
   - title: Watch demonstration
     url: '#demonstration'
 MSc:
-  - title: MSc thesis presentation
-    url: /MSc_pres/
   - title: RollyPoly project slides
     url: /RollyPoly/
   - title: Interactive 3D robot

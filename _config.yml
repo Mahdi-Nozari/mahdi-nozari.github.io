@@ -15,7 +15,7 @@ social:
   links:
     - https://github.com/Mahdi-Nozari
     - https://www.linkedin.com/in/mahdi-nozari-47ab06167/
-cv_url: "https://drive.google.com/file/d/1-9RF-T1q85kiJM2v2XscDh7Z-xQNxjtt/view?usp=drive_link"
+cv_url: "/CV/Mahdi%20Nozari%20-%20CV.pdf"
 scholar_url: "https://scholar.google.com/citations?user=aUh9x3gAAAAJ&hl=en"
 logo: /assets/MahdiNozari.jpg
 plugins:
@@ -49,6 +49,8 @@ exclude:
   - tools
   - .test-results
   - README.md
+  - design-qa.md
+  - RollyPoly_Website_Bundle
   - LICENSE
   - "package*.json"
   - "**/node_modules"

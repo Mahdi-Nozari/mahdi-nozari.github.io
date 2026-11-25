@@ -13,7 +13,12 @@ module PortfolioMedia
     html = html.gsub(/<img\b[^>]*>/) do |tag|
       source = tag[/\bsrc="([^"]+)"/, 1].to_s.delete_prefix(site.baseurl.to_s)
       if source.start_with?('/assets/images/') && !tag.include?('data-full-src=')
-        original = originals[File.basename(source, '.*')]
+        original = if !source.start_with?('/assets/images/previews/') &&
+                      File.file?(File.join(site.source, source.delete_prefix('/')))
+                     source
+                   else
+                     originals[File.basename(source, '.*')]
+                   end
         tag = tag.sub('<img', %(<img data-full-src="#{site.baseurl}#{original}")) if original
       end
       tag

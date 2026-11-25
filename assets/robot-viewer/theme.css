@@ -1,0 +1,61 @@
+/* Color-only overrides; retain the exported callout geometry and animation. */
+:root[data-theme="dark"] .demo-internal-annotations .three-annot-box {
+  --annot-color: #58def3 !important;
+  background: rgba(9, 24, 39, .97);
+  color: #e8fbff;
+  border-color: #58def3;
+  box-shadow: inset 0 0 12px #58def326, 0 0 10px #58def34d;
+  filter: drop-shadow(0 0 4px #58def34d) !important;
+}
+:root[data-theme="dark"] .demo-internal-annotations .three-annot-label {
+  color: #a6f5ff;
+  text-shadow: 0 0 7px #58def380;
+}
+:root[data-theme="dark"] .demo-internal-annotations .three-annot-label::before {
+  border-color: #58def3;
+  box-shadow: 0 0 6px #58def380;
+}
+:root[data-theme="dark"] .demo-internal-annotations .three-annot-accent {
+  background: #58def3;
+  box-shadow: 0 0 8px #58def380;
+}
+:root[data-theme="dark"] .demo-internal-annotations :is(.three-annot-line, .three-annot-line-glow, .three-annot-ring, .three-annot-dot) {
+  --line-color: #58def3 !important;
+}
+:root[data-theme="light"] .demo-internal-annotations .three-annot-box {
+  --annot-color: #216b72 !important;
+  background: rgba(248, 251, 252, .98);
+  color: #10283e;
+  border-color: #527c83;
+  box-shadow: none;
+  filter: none !important;
+}
+:root[data-theme="light"] .demo-internal-annotations .three-annot-label {
+  color: #163f49;
+  text-shadow: none;
+}
+:root[data-theme="light"] .demo-internal-annotations .three-annot-label::before {
+  border-color: #216b72;
+  box-shadow: none;
+}
+:root[data-theme="light"] .demo-internal-annotations .three-annot-accent {
+  background: #216b72;
+  box-shadow: none;
+}
+:root[data-theme="light"] .demo-internal-annotations :is(.three-annot-line, .three-annot-line-glow, .three-annot-ring, .three-annot-dot) {
+  --line-color: #216b72 !important;
+  filter: none;
+}
+:root[data-theme="light"] .demo-internal-annotations .three-annot-line-glow {
+  stroke: rgba(33, 107, 114, .12);
+}
+:root[data-theme="light"] .demo-internal-annotations .three-annot-ring-back {
+  fill: rgba(248, 251, 252, .9);
+  stroke: #527c83;
+  filter: none;
+}
+/* Compact side lanes leave room for the four corner sketches on phones. */
+@media (max-width: 699px) {
+  :root .demo-internal-annotations .three-annot-box { padding: 7px 8px; }
+  :root .demo-internal-annotations .three-annot-label { font-size: 10.5px; letter-spacing: 0; }
+}

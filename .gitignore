@@ -7,6 +7,8 @@ vendor
 .jekyll-metadata
 _site
 .test-results
+.sass-cache/
+.jekyll-sass-cache/
 
 # RubyGems
 *.gem
@@ -25,3 +27,39 @@ package-lock.json
 # Misc
 _sass/vendors
 assets/js/dist
+
+# Local design references and imported content drafts
+/RollyPoly_Website_Bundle/
+/tools/design-concepts/
+/design-qa.md
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local environment settings (keep example templates)
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*~
+*.swp
+*.swo
+/tmp/
+/temp/
+
+# Operating-system metadata
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/

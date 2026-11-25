@@ -7,7 +7,7 @@ order: 4
 # tags: [Projects]
 image: /assets/images/Delta3DPrinter1.JPG
 description: "A part of a bigger project for the digitization of the manufacturing process of braces for children with scoliosis"
-area: Fabrication
+area: Fabrication & instrumentation
 preview: /assets/images/previews/Delta3DPrinter1.webp
 ---
 

@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'en' }}" data-theme="light">
+<html lang="{{ site.lang | default: 'en' }}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <script>
-    // Apply a saved choice before styles paint; first-time visitors see light.
+    // Apply a saved choice before styles paint; first-time visitors see dark.
     try {
-      document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
     } catch (_) {}
   </script>
   {% seo %}
@@ -24,7 +24,7 @@
       {% for item in site.data.navigation %}
       <a href="{{ item.url | relative_url }}"{% if page.url == item.url or page.nav == item.key %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
-      <a class="cv-link" href="{{ site.cv_url }}">CV <span aria-hidden="true">↗</span></a>
+      <a class="cv-link" href="{{ site.cv_url | relative_url }}">CV <span aria-hidden="true">↗</span></a>
     </nav>
     <div class="header-actions">
       <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" hidden>

@@ -2,13 +2,18 @@
   <div class="viewer-panel">
     <div class="viewer-toolbar">
       <h2 id="viewer-title">Project figure</h2>
-      <a class="viewer-original" href="#" target="_blank" rel="noopener">Open original <span aria-hidden="true">↗</span></a>
+      <div class="viewer-zoom" role="group" aria-label="Image zoom">
+        <button class="viewer-zoom-out" type="button" aria-label="Zoom out" title="Zoom out (−)">&minus;</button>
+        <button class="viewer-fit" type="button" title="Fit image (0)">Fit</button>
+        <output class="viewer-zoom-level" aria-live="polite" aria-label="Zoom relative to fitted image">100%</output>
+        <button class="viewer-zoom-in" type="button" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      </div>
       <button class="viewer-close" type="button" aria-label="Close image viewer">Close <span aria-hidden="true">×</span></button>
     </div>
-    <div class="viewer-stage"></div>
+    <div class="viewer-stage" tabindex="0" role="region" aria-label="Image detail. Scroll or pinch to zoom; drag to pan. Use plus, minus and zero for zoom, and arrow keys to pan when zoomed."></div>
     <div class="viewer-footer">
       <button class="viewer-previous" type="button" aria-label="Previous image">← <span>Previous</span></button>
-      <p class="viewer-caption" role="status" aria-live="polite"></p>
+      <div class="viewer-description"><p class="viewer-caption" role="status" aria-live="polite"></p><p class="viewer-hint">Scroll or pinch to zoom · Drag to pan</p></div>
       <button class="viewer-next" type="button" aria-label="Next image"><span>Next</span> →</button>
     </div>
   </div>

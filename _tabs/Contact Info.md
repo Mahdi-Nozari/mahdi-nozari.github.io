@@ -3,21 +3,16 @@ title: Contact
 permalink: /Contact-Info/
 eyebrow: Get in touch
 layout: page
+body_class: interior contact-content
+wide: true
 order: 4
 ---
-<div class="contact-card">
-      <ul>
-        <li><strong>📧 Email:</strong> <a href="mailto:mahdinozari24@gmail.com">mahdinozari24@gmail.com</a></li>
-        <li><strong>🔗 LinkedIn:</strong> <a href="https://www.linkedin.com/in/mahdi-nozari-47ab06167/">linkedin.com/in/mahdi-nozari</a></li>
-        <li><strong>📞 Phone:</strong> +98 937 171 4051 
-          <a href="https://t.me/nzr_mahdi" target="_blank" rel="noopener noreferrer">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" width="20">
-          </a>
-          <a href="https://wa.me/989371714051" target="_blank" rel="noopener noreferrer">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width="20">
-          </a>
-        </li>
-        <li><strong>🏠 Location:</strong> Tehran, Iran</li>
-      </ul>
-      <img src="/assets/images/MahdiNozari1.JPG" alt="Mahdi Nozari" width="300">
+<div class="contact-layout">
+  <dl class="contact-details">
+    <div class="contact-email"><dt>Email</dt><dd><a href="mailto:mahdinozari24@gmail.com">mahdinozari24@gmail.com</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mahdi-nozari-47ab06167/">linkedin.com/in/mahdi-nozari</a></dd></div>
+    <div><dt>Telegram</dt><dd><a href="https://t.me/nzr_mahdi" aria-label="Message nzr_mahdi on Telegram">@nzr_mahdi</a></dd></div>
+    <div><dt>WhatsApp</dt><dd><a href="https://wa.me/989371714051" aria-label="Message nzr_mahdi on WhatsApp">@nzr_mahdi</a></dd></div>
+  </dl>
+  <figure class="contact-portrait"><img src="{{ '/assets/images/MahdiNozari1.JPG' | relative_url }}" alt="Mahdi Nozari" width="600" height="400"></figure>
 </div>

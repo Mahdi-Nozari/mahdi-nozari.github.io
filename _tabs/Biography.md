@@ -2,54 +2,87 @@
 title: Experience & education
 permalink: /Biography/
 nav: experience
-eyebrow: Background
-# the default layout is 'page'
+layout: default
+body_class: experience-content
+description: Academic background, research, engineering, and teaching in mechanical engineering and robotics.
 order: 1
 ---
 
-Download my complete CV [here](https://drive.google.com/file/d/1-9RF-T1q85kiJM2v2XscDh7Z-xQNxjtt/view?usp=drive_link)
+<article class="experience-page">
+  <header class="experience-heading">
+    <div>
+      <h1>Experience &amp; education</h1>
+      <p>Academic background, research, engineering, and teaching in mechanical engineering and robotics.</p>
+    </div>
+    <a class="experience-cv" href="{{ site.cv_url | relative_url }}">View complete CV <span aria-hidden="true">&#8599;</span></a>
+  </header>
 
-## 🎓 Education
+  <section class="experience-education" aria-labelledby="education-title">
+    <h2 id="education-title">Education</h2>
+    <ul class="experience-degrees" role="list">
+      <li>
+        <h3>MSc in Mechanical Engineering</h3>
+        <p class="experience-institution">University of Tehran</p>
+      </li>
+      <li>
+        <h3>BSc in Mechanical Engineering</h3>
+        <p class="experience-institution">Iran University of Science and Technology <span class="experience-degree-year">(2021)</span></p>
+      </li>
+    </ul>
+  </section>
 
-- **MSc in Mechanical Engineering**, *University of Tehran*
-- **BSc in Mechanical Engineering**, *Iran University of Science and Technology* (2021)  
+  <div class="experience-columns">
+    <section aria-labelledby="work-title">
+      <h2 id="work-title">Work Experience</h2>
+      <ul class="experience-entries" role="list">
+        <li>
+          <div class="experience-role"><h3>Research Assistant</h3><span class="experience-date">Oct 2022 &ndash; Present</span></div>
+          <p class="experience-institution">University of Tehran</p>
+          <p class="experience-description">Researcher, supervisor of the robotics division, project manager, mentorship of undergraduate students.</p>
+        </li>
+        <li>
+          <div class="experience-role"><h3>Mechanical Engineer</h3><span class="experience-date">Dec 2023 &ndash; Oct 2024</span></div>
+          <p class="experience-institution">Mashal Pouya</p>
+          <p class="experience-description">Mechanical design and development of fluid flow measurement devices.</p>
+        </li>
+        <li>
+          <div class="experience-role"><h3>Research Assistant</h3><span class="experience-date">Sep 2019 &ndash; Oct 2022</span></div>
+          <p class="experience-institution">Iran University of Science and Technology</p>
+          <p class="experience-description">Design and fabrication of mechanical and mechatronic biomedical devices.</p>
+        </li>
+      </ul>
+    </section>
 
----
+    <section aria-labelledby="teaching-title">
+      <h2 id="teaching-title">Teaching Experience</h2>
+      <ul class="experience-entries" role="list">
+        <li>
+          <div class="experience-role"><h3>Teaching Assistant</h3></div>
+          <p class="experience-institution">University of Tehran &amp; IUST</p>
+          <p class="experience-description experience-courses">Mechatronics, Measurement Systems, Automatic Control</p>
+        </li>
+        <li>
+          <div class="experience-role"><h3>Mechatronics Instructor</h3><span class="experience-date">2020 &ndash; 2024</span></div>
+          <p class="experience-institution">Pars Pajouhaan Institute, Tehran</p>
+        </li>
+        <li>
+          <div class="experience-role"><h3>3D Printing Instructor</h3><span class="experience-date">Aug 2023 &ndash; Sep 2023</span></div>
+          <p class="experience-institution">Iran University of Science and Technology</p>
+        </li>
+        <li>
+          <div class="experience-role"><h3>English Instructor</h3><span class="experience-date">2017 &ndash; 2022</span></div>
+          <p class="experience-institution">Sahand &amp; Tara English Institute</p>
+        </li>
+      </ul>
+    </section>
+  </div>
 
-## 💼 Work Experience
-
-- **Research Assistant** | *University of Tehran* (Oct 2022 - Present)  
-  Researcher, Supervisor of the robotics division, Project manager, Mentorship of undergrad students.
-
-- **Mechanical Engineer** | *Mashal Pouya* (Dec 2023 - Oct 2024)  
-  Mechanical design and development of fluid flow measurement devices.
-
-- **Research Assistant** | *Iran University of Science and Technology* (Sep 2019 - Oct 2022)  
-  Design and fabrication of mechanical and mechatronic biomedical devices  
-
----
-## 🎓 Teaching Experince
-
-- **Teaching Assistant** – University of Tehran & IUST  
-  - *Mechatronics, Measurement Systems, Automatic Control*  
-- **Mechatronics Instructor** – Pars Pajouhaan Institute, Tehran (2020 - 2024)  
-- **3D Printing Instructor** – Iran University of Science and Technology (Aug 2023 - Sep 2023)  
-- **English Instructor** – Sahand & Tara English Institute (2017 - 2022)  
-
----
-## 🏆 Awards and Honors
-
-- **Best BSc Thesis of 2021** by the Iranian Society of Mechanical Engineers (ISME)
-- **Finalist of the Best Paper Award** at ICROM 2024
-- **Among the 10% top Students** during MSc studies at the University of Tehran
-
----
-
-## 🛠️ Skills
-
-- **Software:** SolidWorks, Matlab, Simulink, Python, C++, Abaqus, Arduino, OpenSim, Raspberry Pi, Latex
-- **Languages:**  
-  - **English:** Fluent (IELTS: 8.0)  
-  - **Persian:** Native
-
----
+  <section class="experience-awards" aria-labelledby="awards-title">
+    <h2 id="awards-title">Awards and Honors</h2>
+    <ul class="experience-award-list" role="list">
+      <li><h3>Best BSc Thesis of 2021</h3><p>Iranian Society of Mechanical Engineers (ISME)</p></li>
+      <li><h3>Finalist, Best Paper Award</h3><p>ICRoM 2024</p></li>
+      <li><h3>Top 10% of MSc students</h3><p>University of Tehran</p></li>
+    </ul>
+  </section>
+</article>

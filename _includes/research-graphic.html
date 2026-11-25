@@ -1,15 +1,6 @@
 <div class="research-graphic">
   <svg class="image-filters" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <!-- Deepen fine drawing strokes without turning the white paper gray. -->
-      <filter id="sketch-ink" color-interpolation-filters="sRGB">
-        <feColorMatrix type="saturate" values="0"/>
-        <feComponentTransfer>
-          <feFuncR type="gamma" amplitude="1" exponent="4" offset="0"/>
-          <feFuncG type="gamma" amplitude="1" exponent="4" offset="0"/>
-          <feFuncB type="gamma" amplitude="1" exponent="4" offset="0"/>
-        </feComponentTransfer>
-      </filter>
       <!-- Fade only near-white paper pixels for the dark hero, keeping the original file and colors. -->
       <filter id="paper-knockout" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
         <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -12 -12 -12 0 35" result="paper-removed"/>
@@ -17,18 +8,42 @@
       </filter>
     </defs>
   </svg>
-  <svg class="geometry-sketch" viewBox="0 0 180 185" fill="none" aria-hidden="true">
-    <g stroke="currentColor" stroke-width=".8"><path d="M89 8 158 50 161 133 92 177 20 133 19 51Z M89 8 89 80 158 50 124 112 161 133 92 177 124 112 53 113 20 133 19 51 53 113 89 80 92 177 M19 51 89 80 161 133 M89 8 53 113 M158 50 53 113 M20 133 124 112"/>
-    <path stroke-dasharray="3 4" opacity=".5" d="M19 51 124 112 89 8 M158 50 92 177 20 133 89 8"/></g>
-    <g fill="currentColor"><circle cx="89" cy="8" r="2"/><circle cx="158" cy="50" r="2"/><circle cx="161" cy="133" r="2"/><circle cx="92" cy="177" r="2"/><circle cx="20" cy="133" r="2"/><circle cx="19" cy="51" r="2"/></g>
-  </svg>
-  <span class="graphic-label geometry-label">Geometry <span aria-hidden="true">↘</span></span>
-  <a class="hero-project" href="{{ '/posts/MSc/' | relative_url }}" aria-label="Explore the polyhedral soft robot project">
-    <img src="{{ '/assets/images/previews/MScRender3D.webp' | relative_url }}" alt="Mahdi's CAD rendering of the polyhedral soft robot" width="1000" height="800" fetchpriority="high">
-    <span class="hero-project-caption">Polyhedral soft robot <span aria-hidden="true">↗</span></span>
-  </a>
-  <div class="actuator-sketch"><img src="{{ '/assets/images/previews/FingerDrawing.webp' | relative_url }}" alt="" width="320" height="240"><span>Design</span></div>
-  <div class="control-sketch"><span class="graphic-label">Control</span><svg viewBox="0 0 135 110" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1"><path d="M0 27H17 M43 27H60 M86 27H113V69H27V40"/><rect x="17" y="15" width="26" height="24"/><rect x="60" y="15" width="26" height="24"/><path d="m53 24 4 3-4 3 M8 100H125 M8 100V78"/><path stroke-dasharray="3 3" d="M13 89H120"/><path d="M13 99C30 99 31 79 45 82S70 92 88 89H120"/></g></svg></div>
+  <div class="hero-project">
+    <iframe class="hero-robot-viewer" src="{{ '/assets/robot-viewer/index.html' | relative_url }}" title="Interactive polyhedral soft robot — drag to orbit"></iframe>
+    <a class="hero-project-caption" href="{{ '/posts/MSc/' | relative_url }}" aria-label="Explore the polyhedral soft robot project">Polyhedral soft robot <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="research-sketch sketch-design"><span class="graphic-label">Design <span class="sketch-label-arrow" aria-hidden="true">&#8600;</span></span>{% include design-finger.svg %}</div>
+  <div class="research-sketch sketch-control"><svg viewBox="0 0 135 110" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5"><path d="M0 27H17 M43 27H60 M86 27H113V69H27V40"/><rect x="17" y="15" width="26" height="24"/><rect x="60" y="15" width="26" height="24"/><path d="m53 24 4 3-4 3 M8 100H125 M8 100V78"/><path stroke-dasharray="3 3" d="M13 89H120"/><path d="M13 99C30 99 31 79 45 82S70 92 88 89H120"/></g></svg><span class="graphic-label">Control <span class="sketch-label-arrow" aria-hidden="true">&#8599;</span></span></div>
+  <div class="research-sketch sketch-simulation"><span class="graphic-label">Simulation <span class="sketch-label-arrow" aria-hidden="true">&#8601;</span></span>
+    <svg viewBox="0 0 140 100" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M10 82H130 M15 76C26 60 33 19 70 17S114 60 125 76Z M15 76Q70 93 125 76 M23 59Q70 77 117 59 M33 40Q70 58 107 40 M49 24Q70 37 91 24 M70 17V84 M49 24Q39 53 43 81 M91 24Q101 53 97 81"/>
+      <path stroke-dasharray="3 3" opacity=".55" d="M15 76Q70 51 125 76"/>
+      <path d="M22 96H46 M34 90V96 M106 5V18 M102 13L106 18 110 13"/>
+    </g></svg>
+  </div>
+  <div class="research-sketch sketch-fabrication">
+    <svg viewBox="0 0 150 114" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <g class="fabrication-fdm">
+        <title>FDM nozzle depositing material in layers</title>
+        <path d="M24 3V8 M16 8H32V19H16Z M13 11H35 M13 15H35 M19 19V24H29V19 M19 24L22 30H26L29 24 M24 30V34Q24 37 28 37H45"/>
+        <path d="M8 42H45 M8 46H45 M8 50H45 M4 54H51 M8 38H18"/>
+        <path d="M36 25H47 M43 22L47 25 43 28"/>
+      </g>
+      <g class="fabrication-milling" transform="translate(91 0)">
+        <title>Spindle and end mill cutting a workpiece</title>
+        <path d="M17 3H35V19L31 24H21L17 19Z M21 7H31 M22 24V30H30V24 M23 30V43 M29 30V43 M23 34L29 31 M23 39L29 36 M23 43L29 41"/>
+        <path d="M5 38H17V45H32V38H48V51H5Z M2 55H51 M8 42L12 46 M8 47L12 51 M37 42L45 50 M44 40L48 44"/>
+        <path d="M22 42L17 35 M31 41L36 34 M15 31L12 28 M39 31L42 28 M38 15H48 M44 12L48 15 44 18"/>
+      </g>
+      <g class="fabrication-laser" transform="translate(48 60)">
+        <title>Laser cutting head cutting a sheet</title>
+        <path d="M20 0V5 M13 5H31V18H13Z M16 18L20 25H24L28 18 M17 9H27"/>
+        <path d="M22 25V38" stroke-dasharray="2 2"/>
+        <path d="M3 40H17 M27 40H48V45H3V40 M3 45H48 M8 49H43 M22 33V36 M16 34L19 37 M28 34L25 37 M15 40H18 M26 40H29 M18 46L21 43 M26 46L23 43"/>
+        <path d="M35 23H46 M42 20L46 23 42 26"/>
+      </g>
+    </g></svg><span class="graphic-label">Fabrication <span class="sketch-label-arrow" aria-hidden="true">&#8598;</span></span>
+  </div>
   <svg class="graphic-orbit" viewBox="0 0 600 440" fill="none" aria-hidden="true"><path d="M102 174C119 28 475 25 507 186S378 409 226 369" stroke="currentColor" stroke-dasharray="3 6" stroke-width=".7"/><path d="m222 362 4 7 8-2" stroke="currentColor" stroke-width="1"/></svg>
 </div>
 

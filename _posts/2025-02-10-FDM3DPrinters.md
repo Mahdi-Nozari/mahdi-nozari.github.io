@@ -7,7 +7,7 @@ order: 10
 # tags: [Projects]
 image: /assets/images/3DPrinterClosup.JFIF
 description: "3D printers are typically my first choice when I am thinking about making an experimental setup. They are easy to use and flexible to produce parts with."
-area: Fabrication
+area: Fabrication & instrumentation
 preview: /assets/images/previews/3DPrinterClosup.webp
 ---
 

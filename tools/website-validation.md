@@ -1,5 +1,11 @@
 # Portfolio validation
 
+## Current publication checks — 2026-10-11
+
+The production rebuild and HTML-Proofer pass on 40 HTML files. All ten published projects, three retained drafts, five publications, six About gallery entries and 129 presentation resources pass their existing checks. The updated About page passes 72 browser checks across desktop, mobile and dark-theme mobile scenarios.
+
+Project documents, original image assets, RollyPoly, Robot3D and MSc_pres have no changes in this update. Source and generated output were checked for obsolete page references; unused generated copies and cache entries were cleaned. Changes remain local, with no commit, push or deployment.
+
 ## Visual and navigation polish — 2026-10-11
 
 Implemented the six requested usability refinements and stronger light-theme sketches:
@@ -40,7 +46,7 @@ The main portfolio now uses a custom light Jekyll layout based on concept H. Chi
 - All 10 published project pages remain at their existing URLs.
 - All 3 unfinished posts remain in the repository with their existing unpublished status.
 - All 5 publications and their links remain.
-- Education, work and teaching experience, awards, skills, languages, CV links, report links, collaborators, contact information, Teams and Sunshine remain.
+- Education, work and teaching experience, awards, skills, languages, CV links, report links, collaborators, contact information and Teams remain.
 - The original homepage introduction and all 6 gallery entries moved to About.
 - Compared 18 original project/tab document bodies against the saved pre-redesign inventory. Only local image URLs, a YouTube accessibility title, and whitespace differ.
 - All 368 tracked files under RollyPoly, including Robot3D, match their original SHA-256 hashes.
