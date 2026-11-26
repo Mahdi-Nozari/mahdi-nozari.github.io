@@ -12,7 +12,10 @@ wide: true
 <p class="publications-profile"><a href="{{ site.scholar_url }}">Google Scholar</a></p>
 <ol class="publication-list" role="list">
 {% for publication in site.data.publications %}
-  {% assign project = site.posts | where: 'slug', publication.project | first %}
+  {% assign project = nil %}
+  {% if publication.project and publication.project != '' %}
+    {% assign project = site.posts | where: 'slug', publication.project | first %}
+  {% endif %}
   <li class="publication-entry">
     <div class="publication-main">
       <h2>{{ publication.title | escape }}</h2>
@@ -21,7 +24,7 @@ wide: true
     </div>
     <div class="publication-actions">
       {% if publication.paper_url %}<a href="{{ publication.paper_url | escape }}" aria-label="Read paper: {{ publication.title | escape }}">Paper <span aria-hidden="true">&#8599;</span></a>{% endif %}
-      {% if project %}<a href="{{ project.url | relative_url }}" aria-label="More details: {{ project.title | escape }}">More details <span aria-hidden="true">&#8594;</span></a>{% endif %}
+      {% if publication.project and project and project.slug == publication.project %}<a href="{{ project.url | relative_url }}" aria-label="More details: {{ project.title | escape }}">More details <span aria-hidden="true">&#8594;</span></a>{% endif %}
     </div>
   </li>
 {% endfor %}

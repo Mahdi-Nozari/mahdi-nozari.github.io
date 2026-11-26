@@ -54,6 +54,16 @@ assert.call(gallery_count >= 6 && about.css('.portfolio-gallery figure').length 
 assert.call(about.text.include?('I like to explore and create...'), 'Original introduction is missing')
 publication_count = YAML.safe_load(File.read(File.join(root, '_data/publications.yml'))).length
 assert.call(publication_count >= 5 && read_page.call('Publications').css('.page-content li').length == publication_count, 'Publications are missing')
+publication_data = YAML.safe_load(File.read(File.join(root, '_data/publications.yml')))
+publication_entries = read_page.call('Publications').css('.publication-entry')
+publication_data.each_with_index do |publication, index|
+  slug = publication['project']
+  expected = slug && projects.include?(slug) ? [slug] : []
+  actual = publication_entries[index]&.css('a[aria-label^="More details:"]')&.map do |link|
+    link['href'].split('/posts/').last.delete_suffix('/')
+  end || []
+  assert.call(actual == expected, "Incorrect publication project link: #{publication['title']}")
+end
 
 Dir[File.join(output, '{index.html,about/index.html,Biography/index.html,Publications/index.html,Contact-Info/index.html,Teams/index.html,My-Projects/index.html,posts/*/index.html}')].each do |file|
   page = Nokogiri::HTML(File.read(file))
