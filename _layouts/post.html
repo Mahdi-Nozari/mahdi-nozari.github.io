@@ -9,8 +9,8 @@ nav: research
     <h1>{{ page.title }}</h1>
     {% if page.description and page.description != '' %}<p class="page-intro">{{ page.description }}</p>{% endif %}
   </header>
-  <figure class="project-cover{% if page.preview_fit == 'contain' %} project-cover-diagram{% endif %}">
-    <img{% if page.cover_full %} data-full-src="{{ page.cover_full | relative_url }}"{% endif %} src="{{ page.preview | default: page.image | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}" width="1200" height="800" loading="eager" fetchpriority="high">
+  <figure{% if page.cover_max_width %} style="max-width:{{ page.cover_max_width }}px"{% endif %} class="project-cover{% if page.preview_fit == 'contain' %} project-cover-diagram{% endif %}">
+    <img{% if page.cover_full %} data-full-src="{{ page.cover_full | relative_url }}"{% endif %} src="{{ page.cover_image | default: page.preview | default: page.image | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}" width="1200" height="800" loading="eager" fetchpriority="high">
     <figcaption><span>{{ page.cover_caption | default: page.area | default: 'Mechanical engineering' }}</span><span class="cover-zoom-hint" hidden>Click to enlarge <span aria-hidden="true">↗</span></span></figcaption>
   </figure>
   {% assign resources = site.data.project_resources[page.slug] %}

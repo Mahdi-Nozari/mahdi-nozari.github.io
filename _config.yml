@@ -51,6 +51,8 @@ exclude:
   - README.md
   - design-qa.md
   - RollyPoly_Website_Bundle
+  - Information
+  - information
   - LICENSE
   - "package*.json"
   - "**/node_modules"

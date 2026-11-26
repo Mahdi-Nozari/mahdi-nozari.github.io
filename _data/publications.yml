@@ -35,3 +35,10 @@
   venue_full: "ISME2024 - the 32nd Annual International Conference of the Iranian Association of Mechanical Engineers"
   citation_detail: "May 1, 2024"
   paper_url: "https://www.researchgate.net/profile/Amir-Mostafa-Kabiri/publication/380540380_Simulation_and_Experimental_Characterization_of_Tactile_Sensors_Using_in_Robotic_Hand_Prostheses/links/664267003524304153a3873f/Simulation-and-Experimental-Characterization-of-Tactile-Sensors-Using-in-Robotic-Hand-Prostheses.pdf"
+
+- title: "Cost-Efficient Microstructured Wearable Temperature Sensor Using Droplet Microfluidics"
+  authors: "Mahdi Aliverdinia, Mahdi Moghimi Zand, Ermia Azari Moghaddam, **Mahdi Nozari**, Mohammad Mahdi Eskandarisani, and Mehrdad Raisee Dehkordi."
+  venue: "Scientific Reports"
+  venue_full: "Scientific Reports"
+  citation_detail: "Under review"
+  project: "TempSensor"

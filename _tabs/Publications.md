@@ -17,10 +17,10 @@ wide: true
     <div class="publication-main">
       <h2>{{ publication.title | escape }}</h2>
       <div class="publication-authors">{{ publication.authors | markdownify }}</div>
-      <p class="publication-meta">{{ publication.year }} &middot; <abbr title="{{ publication.venue_full | escape }}">{{ publication.venue }}</abbr>{% if publication.citation_detail != '' %} &middot; {{ publication.citation_detail | escape }}{% endif %}</p>
+      <p class="publication-meta">{% if publication.year %}{{ publication.year }} &middot;{% endif %} <abbr title="{{ publication.venue_full | escape }}">{{ publication.venue }}</abbr>{% if publication.citation_detail != '' %} &middot; {{ publication.citation_detail | escape }}{% endif %}</p>
     </div>
     <div class="publication-actions">
-      <a href="{{ publication.paper_url | escape }}" aria-label="Read paper: {{ publication.title | escape }}">Paper <span aria-hidden="true">&#8599;</span></a>
+      {% if publication.paper_url %}<a href="{{ publication.paper_url | escape }}" aria-label="Read paper: {{ publication.title | escape }}">Paper <span aria-hidden="true">&#8599;</span></a>{% endif %}
       {% if project %}<a href="{{ project.url | relative_url }}" aria-label="More details: {{ project.title | escape }}">More details <span aria-hidden="true">&#8594;</span></a>{% endif %}
     </div>
   </li>

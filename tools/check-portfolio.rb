@@ -8,6 +8,7 @@ require 'time'
 root = File.expand_path('..', __dir__)
 output = File.expand_path(ARGV.fetch(0, '_site'))
 errors = []
+abort 'Private Information folder must not appear in the built site' if Dir.children(output).any? { |entry| entry.casecmp?('information') }
 assert = ->(condition, message) { errors << message unless condition }
 read_page = lambda do |path|
   file = File.join(output, path, 'index.html')
