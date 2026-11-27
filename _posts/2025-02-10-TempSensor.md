@@ -5,10 +5,10 @@ type: "Projects"
 order: 8
 # categories: [Projects]
 # tags: [Projects]
-image: /assets/images/TempSensorWristband.JPG
+image: /assets/images/TempSensorWristbandCover.jpg
 description: "Calibration, signal conditioning, and wristband integration of a resistive PDMS sensor for skin-temperature monitoring"
 area: Biomedical engineering
-preview: /assets/images/previews/TempSensorWristband.webp
+preview: /assets/images/previews/TempSensorWristbandCover.jpg
 cover_image: /assets/images/TempSensorWristbandCover.jpg
 cover_full: /assets/images/TempSensorWristbandCover.jpg
 cover_alt: "Assembled PDMS temperature-sensing wristband prototype."
