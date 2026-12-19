@@ -6,6 +6,8 @@ description: >-
 url: "https://mahdi-nozari.github.io"
 baseurl: ""
 lang: en
+webmaster_verifications:
+  google: "FjOJ4iSWMDtoSzCvgWdXV-nRBDqZh4Hi5CnEAOCw9FQ"
 timezone: Asia/Tehran
 github:
   username: Mahdi-Nozari
