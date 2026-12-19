@@ -7,6 +7,9 @@ body_class: publications-content
 layout: page
 order: 3
 wide: true
+
+description: "Research publications by Mahdi Nozari on robotic fingers, humanoid control, medical imaging, and wearable sensors, with paper links and project details."
+hide_description: true
 ---
 
 <p class="publications-profile"><a href="{{ site.scholar_url }}">Google Scholar</a></p>

@@ -1,0 +1,16 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ '/' | absolute_url | xml_escape }}</loc></url>
+  <url><loc>{{ '/about/' | absolute_url | xml_escape }}</loc></url>
+  {% for tab in site.tabs %}{% unless tab.sitemap == false %}
+  <url><loc>{{ tab.url | absolute_url | xml_escape }}</loc>{% if tab.last_modified_at %}<lastmod>{{ tab.last_modified_at | date_to_xmlschema }}</lastmod>{% endif %}</url>
+  {% endunless %}{% endfor %}
+  {% for project in site.posts %}{% if project.type == 'Projects' %}{% unless project.sitemap == false %}
+  <url><loc>{{ project.url | absolute_url | xml_escape }}</loc>{% if project.last_modified_at %}<lastmod>{{ project.last_modified_at | date_to_xmlschema }}</lastmod>{% endif %}</url>
+  {% endunless %}{% endif %}{% endfor %}
+</urlset>

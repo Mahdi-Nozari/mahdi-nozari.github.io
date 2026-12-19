@@ -20,6 +20,9 @@ social:
 cv_url: "/CV/Mahdi%20Nozari%20-%20CV.pdf"
 scholar_url: "https://scholar.google.com/citations?user=aUh9x3gAAAAJ&hl=en"
 logo: /assets/MahdiNozari.jpg
+author:
+  name: Mahdi Nozari
+  url: https://mahdi-nozari.github.io/about/
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap

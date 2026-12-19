@@ -44,3 +44,4 @@ HTMLProofer.check_directory(
 ).run
 
 require_relative 'check-portfolio'
+require_relative 'check-search'

@@ -5,7 +5,7 @@ type: "Projects"
 order: 3
 # categories: [Projects]
 # tags: [Projects]
-image: /assets/images/FingerDrawing.JPG
+image: /assets/images/TCPSetup.PNG
 description: "Modelling and angle control of a tendon-driven finger using opposing twisted and coiled polymer actuators"
 area: Soft robotics
 preview: /assets/images/previews/TCPSetup.webp

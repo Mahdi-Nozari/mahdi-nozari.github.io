@@ -6,6 +6,9 @@ layout: page
 body_class: interior contact-content
 wide: true
 order: 4
+
+description: "Contact Mahdi Nozari about robotics, mechanical engineering, and research collaboration through email, LinkedIn, Telegram, or WhatsApp."
+hide_description: true
 ---
 <div class="contact-layout">
   <dl class="contact-details">

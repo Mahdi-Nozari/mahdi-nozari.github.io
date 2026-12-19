@@ -6,6 +6,9 @@ layout: page
 wide: true
 body_class: interior collaboration-content
 order: 5
+
+description: "Mahdi Nozari's research collaborations, including the SURENA V humanoid team, the IUST quadruped team, and student engineering initiatives."
+hide_description: true
 ---
 
 <p class="teams-intro">I have participated in various teams throughout my career and volunteer work. Below is a brief summary of each team, its purpose, and my role within it.</p>

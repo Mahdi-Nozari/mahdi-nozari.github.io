@@ -5,7 +5,7 @@ permalink: /My-Projects/
 nav: research
 order: 2
 eyebrow: Design, build, test
-description: Research and engineering projects across soft robotics, robotics and control systems, biomedical engineering, fabrication, and instrumentation.
+description: "Explore Mahdi Nozari's engineering projects in soft robotics, robotic control, medical devices, wearable sensors, fabrication, and instrumentation."
 wide: true
 body_class: interior research-content
 ---

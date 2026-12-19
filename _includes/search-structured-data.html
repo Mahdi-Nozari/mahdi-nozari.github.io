@@ -1,0 +1,64 @@
+{% assign canonical_url = page.url | replace: 'index.html', '' | absolute_url %}
+{% assign root_url = '/' | absolute_url %}
+{% assign person_id = root_url | append: '#person' %}
+{% assign website_id = root_url | append: '#website' %}
+{% assign page_id = canonical_url | append: '#webpage' %}
+{% assign page_summary = page.description | default: site.description | strip_html | normalize_whitespace %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ site.social.name | jsonify }},
+      "url": {{ root_url | jsonify }},
+      "image": {{ site.logo | absolute_url | jsonify }},
+      "jobTitle": "Mechanical engineer",
+      "sameAs": [{% for profile in site.social.links %}{{ profile | jsonify }},{% endfor %}{{ site.scholar_url | jsonify }}]
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ root_url | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "description": {{ site.description | normalize_whitespace | jsonify }},
+      "inLanguage": {{ site.lang | jsonify }},
+      "publisher": {"@id": {{ person_id | jsonify }}}
+    },
+    {
+      "@type": {% if page.url == '/about/' %}"ProfilePage"{% elsif page.url == '/Publications/' or page.url == '/My-Projects/' %}"CollectionPage"{% else %}"WebPage"{% endif %},
+      "@id": {{ page_id | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "name": {{ page.title | default: site.title | jsonify }},
+      "description": {{ page_summary | jsonify }},
+      "inLanguage": {{ site.lang | jsonify }},
+      "isPartOf": {"@id": {{ website_id | jsonify }}},
+      "about": {"@id": {{ person_id | jsonify }}}{% if page.url == '/about/' %},
+      "mainEntity": {"@id": {{ person_id | jsonify }}}{% endif %}{% if page.type == 'Projects' %},
+      "mainEntity": {"@id": {{ canonical_url | append: '#article' | jsonify }}}{% endif %}{% unless page.url == '/' %},
+      "breadcrumb": {"@id": {{ canonical_url | append: '#breadcrumb' | jsonify }}}{% endunless %}
+    }{% if page.type == 'Projects' %},
+    {
+      "@type": "Article",
+      "@id": {{ canonical_url | append: '#article' | jsonify }},
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page_summary | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "image": {{ page.cover_image | default: page.cover_full | default: page.image | absolute_url | jsonify }},
+      "author": {"@id": {{ person_id | jsonify }}},
+      "publisher": {"@id": {{ person_id | jsonify }}},
+      "mainEntityOfPage": {"@id": {{ page_id | jsonify }}}
+    }{% endif %}{% unless page.url == '/' %},
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ canonical_url | append: '#breadcrumb' | jsonify }},
+      "itemListElement": [
+        {"@type":"ListItem", "position":1, "name":"Home", "item":{{ root_url | jsonify }}},
+        {% if page.type == 'Projects' %}{"@type":"ListItem", "position":2, "name":"Research & projects", "item":{{ '/My-Projects/' | absolute_url | jsonify }}},{% endif %}
+        {"@type":"ListItem", "position":{% if page.type == 'Projects' %}3{% else %}2{% endif %}, "name":{{ page.title | jsonify }}, "item":{{ canonical_url | jsonify }}}
+      ]
+    }{% endunless %}
+  ]
+}
+</script>

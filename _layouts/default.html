@@ -10,7 +10,11 @@
       document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
     } catch (_) {}
   </script>
-  {% seo %}
+  {% comment %}Keep the SEO plugin's metadata; replace its generic JSON-LD with the portfolio graph below.{% endcomment %}
+  {% capture seo_markup %}{% seo %}{% endcapture %}
+  {{ seo_markup | split: '<script type="application/ld+json">' | first }}
+  {% include search-structured-data.html %}
+  {% if page.sitemap == false %}<meta name="robots" content="noindex, follow">{% endif %}
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>

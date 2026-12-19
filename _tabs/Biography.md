@@ -4,7 +4,7 @@ permalink: /Biography/
 nav: experience
 layout: default
 body_class: experience-content
-description: Academic background, research, engineering, and teaching in mechanical engineering and robotics.
+description: "Mahdi Nozari's education, research and engineering experience, teaching, and awards at the University of Tehran, IUST, and in industry."
 order: 1
 ---
 
